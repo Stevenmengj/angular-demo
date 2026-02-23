@@ -1,0 +1,9 @@
+<div class="infinite-load">
+    @if (loading() && !finish()) {
+        <page-loading />
+    }
+    <div #trigger class="infinite-load-trigger" [style]="triggerStyle"></div>
+    <div class="infinite-load-content">
+        <ng-content></ng-content>
+    </div>
+</div>

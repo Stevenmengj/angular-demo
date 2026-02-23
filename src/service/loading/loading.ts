@@ -1,0 +1,23 @@
+// loading.service.ts
+import { Injectable, signal } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LoadingService {
+  private loadingCount = signal(0);
+  loading = this.loadingCount.asReadonly();
+
+  show() {
+    this.loadingCount.update(count => count + 1);
+  }
+
+  hide() {
+    this.loadingCount.update(count => Math.max(0, count - 1));
+  }
+
+  // 可選：強制隱藏所有
+  hideAll() {
+    this.loadingCount.set(0);
+  }
+}

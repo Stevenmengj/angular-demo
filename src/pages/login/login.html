@@ -1,0 +1,27 @@
+<ng-container>
+    <top-nav></top-nav>
+    <div class="login-container">
+        <mat-card class="login-card">
+            <mat-tab-group animationDuration="0ms" [(selectedIndex)]="selectedTabIndex" (selectedTabChange)="onSelectedTabChange($event)">
+                <mat-tab label="SIGN IN">
+                    <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Email</mat-label>
+                            <input matInput formControlName="username" placeholder="Email">
+                            <mat-error>Please enter your Email.</mat-error>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Password</mat-label>
+                            <input matInput type="password" formControlName="password" placeholder="password">
+                            <mat-error>Please enter your password.</mat-error>
+                        </mat-form-field>
+                        <button mat-raised-button type="submit" color="accent" [disabled]="loginForm.invalid">Sign in</button>
+                    </form>
+                </mat-tab>
+                <mat-tab label="REGISTER"></mat-tab>
+            </mat-tab-group>
+        </mat-card>
+    </div>
+    <slide-tool></slide-tool>
+    <common-footer></common-footer>
+</ng-container>

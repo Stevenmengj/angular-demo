@@ -1,0 +1,20 @@
+.infinite-load {
+    position: relative;
+    display: block;
+    z-index: 0;
+
+    &-trigger {
+        content: "";
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        background: transparent;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0%;
+    }
+
+    .loading {
+        padding: 6px 0;
+    }
+}

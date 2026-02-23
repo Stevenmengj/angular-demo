@@ -1,0 +1,52 @@
+<main class="main-container">
+    <top-nav></top-nav>
+    <section class="main-content">
+        <div
+            class="banner"
+            common-banner
+            [slides]="bannerList()"
+            [loop]="true"
+            [pagination]="true"
+            [autoplay]="true"
+            (slideClick)="consoleClickInfo($event)"
+        ></div>
+        <div class="prod-box-list">
+            <div prod-list
+                class="prod-box-item"
+                [prodList]="freshDeal()"
+                [title]="'Fresh Deal'"
+                [showName]="false"
+                [count]="3"
+                (prodClick)="consoleClickInfo($event)"
+            ></div>
+            <div prod-list
+                class="prod-box-item"
+                [prodList]="newBrand()"
+                [title]="'New Brand'"
+                [showName]="false"
+                [count]="3"
+                (prodClick)="consoleClickInfo($event)"
+            ></div>
+            <div prod-list
+                class="prod-box-item"
+                [prodList]="discover()"
+                [title]="'Discover'"
+                [showName]="true"
+                [count]="6"
+                (prodClick)="consoleClickInfo($event)"
+            ></div>
+        </div>
+        <div class="prod-recommond-list">
+            <h3 class="prod-recommond-title">Picks For You</h3>
+            <rec-list [prodList]="recProdList()"></rec-list>
+            <infinite-load
+                [distance]="50"
+                [loading]="recProdLoading()"
+                [finish]="recProdEnd()"
+                (load)="loadRecProd()">
+            </infinite-load>
+        </div>
+    </section>
+</main>
+<slide-tool></slide-tool>
+<common-footer></common-footer>

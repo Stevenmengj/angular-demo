@@ -1,0 +1,15 @@
+# GitHub SSH 配置
+# 使用 443 端口绕过防火墙限制
+Host github.com
+    HostName ssh.github.com
+    User git
+    Port 443
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    
+# 备用配置（如果上面不行，尝试这个）
+# Host github.com
+#     HostName github.com
+#     User git
+#     IdentityFile ~/.ssh/id_ed25519
+#     IdentitiesOnly yes

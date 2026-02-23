@@ -1,0 +1,66 @@
+@keyframes point-pulse {
+    0% {
+        transform: translateY(-50%);
+    }
+
+    50% {
+        transform: translateY(50%);
+    }
+
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.fms-loading {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.bg {
+        background: rgb(0 0 0 / 50%);
+        padding: 25px;
+        border-radius: 5px;
+    }
+
+    &>svg {
+        width: 12px;
+        height: 12px;
+        margin: 0 4px;
+        border-radius: 12px;
+    }
+
+    &>svg:nth-child(1) {
+        animation: point-pulse .9s -.24s infinite both;
+    }
+
+    &>svg:nth-child(2) {
+        animation: point-pulse .9s -.12s infinite both;
+    }
+
+    &>svg:nth-child(3) {
+        animation: point-pulse .9s 0s infinite both;
+    }
+
+    .large {
+        width: 12px !important;
+        height: 12px !important;
+        margin: 0 4px;
+        border-radius: 12px;
+    }
+
+    .small {
+        width: 8px !important;
+        height: 8px !important;
+        margin: 0 3px;
+        border-radius: 8px;
+    }
+
+    .mini {
+        width: 6px !important;
+        height: 6px !important;
+        margin: 0 2px;
+        border-radius: 6px;
+    }
+}

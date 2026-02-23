@@ -1,0 +1,37 @@
+.main-container {
+    background-color: #f2f3f5;
+    min-height: 100vh;
+    max-width: 1280px;
+    margin: 0 auto;
+
+    .banner {
+        max-height: 267px;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .prod-box-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        .prod-box-item {
+            margin: 20px 0;
+            width: calc(50% - 10px);
+            &:last-child {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    }
+
+    .prod-recommond-list {
+        padding-bottom: 40px;
+    }
+    
+    .prod-recommond-title {
+        text-align: center;
+        font-size: 22px;
+        margin: 20px 0;
+    }
+}

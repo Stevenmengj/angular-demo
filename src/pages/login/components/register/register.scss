@@ -1,0 +1,186 @@
+:host {
+    display: block;
+    min-width: 600px;
+}
+
+.register-content {
+    padding: 10px 24px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+
+mat-dialog-content {
+    padding-top: 5px;
+}
+
+.register-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 16px;
+
+    mat-form-field {
+        width: 100%;
+        margin-bottom: 8px;
+
+        ::ng-deep {
+            // 整体缩小密度
+            --mat-form-field-container-height: 44px;
+            --mat-form-field-container-vertical-padding: 8px;
+
+            // 输入框高度
+            .mat-mdc-text-field-wrapper {
+                height: 44px;
+            }
+
+            // 标签字体缩小
+            .mat-mdc-floating-label {
+                font-size: 13px;
+            }
+
+            // 输入文字
+            .mat-mdc-input-element {
+                font-size: 13px;
+            }
+
+            // 底部错误区域
+            .mat-mdc-form-field-subscript-wrapper {
+                height: 14px;
+            }
+
+            .mat-mdc-form-field-error {
+                font-size: 12px;
+                line-height: 14px;
+            }
+
+            // 图标按钮大小
+            .mat-mdc-icon-button {
+                width: 32px;
+                height: 32px;
+                padding: 4px;
+            }
+
+            .mat-mdc-form-field-error-wrapper {
+                padding: 0 2px;
+            }
+        }
+    }
+}
+
+.address-section {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .section-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+        }
+
+        button {
+            font-size: 12px;
+            height: 32px;
+            line-height: 32px;
+        }
+    }
+
+    .address-item {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px 12px;
+        padding: 10px;
+        margin-bottom: 8px;
+        background: #f9f9f9;
+        border-radius: 4px;
+
+        .address-header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+
+            .address-label {
+                font-size: 11px;
+                font-weight: 600;
+                color: #666;
+            }
+
+            button[mat-icon-button] {
+                width: 28px;
+                height: 28px;
+                line-height: 28px;
+
+                mat-icon {
+                    font-size: 18px;
+                    width: 18px;
+                    height: 18px;
+                }
+            }
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+.form-error {
+    grid-column: 1 / -1;
+    color: #e53935;
+    font-size: 12px;
+    margin: -8px 0 8px;
+    padding-left: 4px;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+
+    button {
+        height: 36px;
+        line-height: 36px;
+        font-size: 13px;
+    }
+
+    button[type="submit"] {
+        background-color: #333 !important;
+        color: #fff !important;
+
+        &:hover:not([disabled]) {
+            background-color: #000 !important;
+        }
+
+        &[disabled] {
+            background-color: #ccc !important;
+            color: #999 !important;
+        }
+    }
+}
+
+// 响应式：小屏幕单列
+@media (max-width: 640px) {
+    :host {
+        min-width: auto;
+    }
+
+    .register-form,
+    .address-section .address-item {
+        grid-template-columns: 1fr;
+    }
+}

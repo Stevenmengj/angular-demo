@@ -1,0 +1,19 @@
+<div class="rec-container">
+    <div class="rec-content">
+        @for (item of prodList(); track item.id) {
+            <div class="prod-item" (click)="onProdClick(item)">
+                <div class="prod-img">
+                    <img [src]="item.image" [alt]="item.title" />
+                </div>
+                <div class="prod-name">{{ item.title }}</div>
+                <div class="prod-price">{{ item.price | currency}}</div>
+                @if (item.rating) {
+                    <div class="prod-addition">
+                        <div class="prod-sold">{{ item.rating.count }} sold</div>
+                        <div class="prod-rate">⭐ {{ item.rating.rate }}</div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

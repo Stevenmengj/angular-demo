@@ -1,0 +1,17 @@
+<ng-content>
+    <top-nav></top-nav>
+    <main class="main-container">
+        <div class="prod-recommond-list">
+            <h3 class="prod-recommond-title">{{ routeCategory() | uppercase}} Products</h3>
+            <rec-list [prodList]="recProdList()"></rec-list>
+            <infinite-load
+                [distance]="50"
+                [loading]="recProdLoading()"
+                [finish]="recProdEnd()"
+                (load)="loadRecProd()">
+            </infinite-load>
+        </div>
+    </main>
+    <slide-tool></slide-tool>
+    <common-footer></common-footer>
+</ng-content>

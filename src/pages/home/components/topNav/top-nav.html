@@ -1,0 +1,11 @@
+<nav class="top-nav">
+    @for (nav of navList(); track nav.name; let i = $index) {
+        <a class="top-nav-link" [ngClass]="(routeCategory() | uppercase) === (nav.slug | uppercase) ? 'active' : ''" [routerLink]="[nav.url]" [queryParams]="query">
+            @if(i < 3) {
+                <i class="hot-icon">🔥</i>
+            }
+            <span class="top-nav-text">{{ nav.name }}</span>
+        </a>
+    }
+</nav>
+<nav class="top-nav-block"></nav>

@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # SSR 模式服务
+  app-ssr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: angular-demo:ssr-${VERSION:-latest}
+    container_name: angular-demo-ssr
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - angular-network
+
+  # 静态托管模式（Nginx）
+  app-static:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: nginx-static
+    image: angular-demo:static-${VERSION:-latest}
+    container_name: angular-demo-static
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - angular-network
+
+  # 可选：使用 Traefik 反向代理
+  # traefik:
+  #   image: traefik:v3.0
+  #   command:
+  #     - "--api.insecure=true"
+  #     - "--providers.docker=true"
+  #     - "--entrypoints.web.address=:80"
+  #   ports:
+  #     - "80:80"
+  #     - "8080:8080"
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   networks:
+  #     - angular-network
+
+networks:
+  angular-network:
+    driver: bridge

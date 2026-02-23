@@ -1,0 +1,9 @@
+<owl-carousel-o [options]="customOptions()" (changed)="onSlideChanged($event)">
+    @for (slide of slides(); track slide.id) {
+        <ng-template carouselSlide>
+            <div class="slide-item" (click)="onSlideClick(slide)">
+                <img [src]="slide.image" loading="lazy" />
+            </div>
+        </ng-template>
+    }
+</owl-carousel-o>

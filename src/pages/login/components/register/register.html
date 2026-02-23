@@ -1,0 +1,135 @@
+<h2 mat-dialog-title>SIGN UP</h2>
+<mat-dialog-content class="register-content">
+    <form [formGroup]="registerForm" class="register-form" (ngSubmit)="onRegisterSubmit()">
+        <!-- 基础信息 -->
+        <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="username" placeholder="5-20 characters, letters/numbers/underscore">
+            <mat-error>
+                @if (registerForm.get('username')?.hasError('required')) { Username is required }
+                @else if (registerForm.get('username')?.hasError('minlength')) { Minimum 5 characters }
+                @else if (registerForm.get('username')?.hasError('maxlength')) { Maximum 20 characters }
+                @else if (registerForm.get('username')?.hasError('pattern')) { Only letters, numbers, underscore }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" placeholder="Enter valid email" type="email">
+            <mat-error>
+                @if (registerForm.get('email')?.hasError('required')) { Email is required }
+                @else if (registerForm.get('email')?.hasError('email') || registerForm.get('email')?.hasError('pattern')) { Please enter a valid email }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Mobile</mat-label>
+            <input matInput formControlName="mobile" placeholder="8-20 digits">
+            <mat-error>
+                @if (registerForm.get('mobile')?.hasError('required')) { Mobile is required }
+                @else if (registerForm.get('mobile')?.hasError('pattern')) { 8-20 digits, + and - allowed }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput formControlName="birth" placeholder="Select date" [matDatepicker]="picker">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error>Birth date is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" placeholder="Min 8 chars, upper/lower/number/symbol" type="password">
+            <mat-error>
+                @if (registerForm.get('password')?.hasError('required')) { Password is required }
+                @else if (registerForm.get('password')?.hasError('minlength')) { Minimum 8 characters }
+                @else if (registerForm.get('password')?.hasError('pattern')) { Must contain uppercase, lowercase, number and symbol }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput formControlName="confirmPassword" placeholder="Re-enter password" type="password">
+            <mat-error>
+                @if (registerForm.get('confirmPassword')?.hasError('required')) { Please confirm password }
+                @else if (registerForm.hasError('passwordMismatch')) { Passwords do not match }
+            </mat-error>
+        </mat-form-field>
+
+        <!-- 密码不匹配的全局错误 -->
+        @if (registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched) {
+            <div class="form-error">Passwords do not match</div>
+        }
+
+        <!-- 地址列表 -->
+        <div class="address-section" formArrayName="addresses">
+            <div class="section-header">
+                <h4 class="section-title">Address Information</h4>
+                <button type="button" mat-button color="primary" (click)="addAddress()">+ Add Address</button>
+            </div>
+            
+            @for (address of addresses.controls; track $index; let i = $index) {
+                <div class="address-item" [formGroupName]="i">
+                    <div class="address-header">
+                        <span class="address-label">Address {{ i + 1 }}</span>
+                        @if (addresses.length > 1) {
+                            <button type="button" mat-icon-button color="warn" (click)="removeAddress(i)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        }
+                    </div>
+                    
+                    <mat-form-field appearance="outline">
+                        <mat-label>First Name</mat-label>
+                        <input matInput formControlName="firstName" placeholder="First name">
+                        <mat-error>Required (2-50 characters)</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Last Name</mat-label>
+                        <input matInput formControlName="lastName" placeholder="Last name">
+                        <mat-error>Required (2-50 characters)</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Country</mat-label>
+                        <input matInput formControlName="country" placeholder="Enter country">
+                        <mat-error>Required (min 2 characters)</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>State/Province</mat-label>
+                        <input matInput formControlName="state" placeholder="Enter state">
+                        <mat-error>Required (min 2 characters)</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>City</mat-label>
+                        <input matInput formControlName="city" placeholder="Enter city">
+                        <mat-error>Required (min 2 characters)</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>ZIP Code</mat-label>
+                        <input matInput formControlName="zip" placeholder="3-10 chars">
+                        <mat-error>Required (3-10 alphanumeric)</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Street Address</mat-label>
+                        <input matInput formControlName="street" placeholder="Enter street address">
+                        <mat-error>Required (5-200 characters)</mat-error>
+                    </mat-form-field>
+                </div>
+            }
+        </div>
+
+        <!-- 按钮放在 form 内部 -->
+        <div class="form-actions">
+            <button type="button" mat-button mat-dialog-close>Cancel</button>
+            <button type="submit" mat-raised-button color="primary" [disabled]="registerForm.invalid">Sign up</button>
+        </div>
+    </form>
+</mat-dialog-content>

@@ -1,0 +1,20 @@
+<div class="slide-tool">
+    @if (!['home', ''].includes(routePage())) {
+        <div class="tool-box" routerLink="/home">
+            <mat-icon>home</mat-icon>
+        </div>
+    }
+    @if (!['search'].includes(routePage())) {
+        <div class="tool-box" routerLink="/search" [queryParams]="{ keywords: 'phone' }">
+            <mat-icon>search</mat-icon>
+        </div>
+    }
+    @if (!['login'].includes(routePage())) {
+        <div class="tool-box" routerLink="/login">
+            <mat-icon>account_circle</mat-icon>
+        </div>
+    }
+    <div class="tool-box" routerLink="/cart">
+        <mat-icon>shopping_cart_checkout</mat-icon>
+    </div>
+</div>

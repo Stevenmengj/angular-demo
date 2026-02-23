@@ -1,0 +1,21 @@
+.slide-tool {
+    position: fixed;
+    right: 0;
+    top: 61.8%;
+    background-color: #656570;
+    border-color: #6c6c78;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    .tool-box {
+        
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        text-align: center;
+    }
+    .mat-icon {
+        height: 36px;
+        line-height: 36px;
+        color: #fff;
+    }
+}

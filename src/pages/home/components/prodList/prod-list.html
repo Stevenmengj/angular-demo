@@ -1,0 +1,19 @@
+<div class="box-container">
+    <div class="box-title">{{ title() }}</div>
+    <div class="box-content">
+        @for (item of prodList() | slice:0:count(); track item.id) {
+            <div class="prod-item" [attr.slide]="count()" (click)="onProdClick(item)">
+                <div class="prod-img">
+                    <img [src]="item.image" [alt]="item.title" />
+                </div>
+                @if (showName()) {
+                    <div class="prod-name">{{ item.title }}</div>
+                }
+                <div class="prod-price">{{ item.price | currency}}</div>
+                @if (item.rating) {
+                    <div class="prod-discount">-{{ item.rating.rate * 10 }}%</div>
+                }
+            </div>
+        }
+    </div>
+</div>
